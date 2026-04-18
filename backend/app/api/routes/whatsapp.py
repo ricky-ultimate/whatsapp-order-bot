@@ -9,8 +9,8 @@ router = APIRouter(prefix="/whatsapp", tags=["whatsapp"])
 @router.post("/webhook")
 async def whatsapp_webhook(request: Request, db: AsyncSession = Depends(get_db)):
     form_data = await request.form()
-    from_number = form_data.get("From", "").strip()
-    body = form_data.get("Body", "").strip()
+    from_number = str(form_data.get("From", "")).strip()
+    body = str(form_data.get("Body", "")).strip()
 
     if not from_number or not body:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Missing required fields")

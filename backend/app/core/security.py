@@ -26,7 +26,7 @@ def create_access_token(subject: str) -> str:
 def decode_token(token: str) -> str:
     try:
         payload = jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])
-        subject: str = payload.get("sub")
+        subject: str | None = payload.get("sub")
         if subject is None:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
         return subject
