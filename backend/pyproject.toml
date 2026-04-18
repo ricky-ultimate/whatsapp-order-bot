@@ -7,8 +7,7 @@ name = "whatsapp-order-bot"
 version = "0.1.0"
 requires-python = ">=3.13"
 description = "WhatsApp-based order management bot"
-license = { text = "MIT" }
-
+license = "MIT"
 dependencies = [
     "fastapi==0.135.2",
     "uvicorn[standard]==0.44.0",
@@ -19,12 +18,16 @@ dependencies = [
     "pydantic-settings==2.13.1",
     "python-jose[cryptography]==3.5.0",
     "passlib[bcrypt]==1.7.4",
+    "bcrypt==3.2.2",
     "httpx==0.28.1",
     "redis==7.1.0",
     "python-multipart==0.0.26",
     "python-dotenv==1.2.2",
     "structlog==25.5.0",
 ]
+
+[tool.setuptools.packages.find]
+where = ["app"]
 
 [dependency-groups]
 dev = [
