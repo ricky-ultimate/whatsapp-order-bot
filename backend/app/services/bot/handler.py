@@ -112,8 +112,9 @@ async def handle_browsing(body: str, session: ChatSession, business: Business, d
         session.state = SessionState.viewing_cart
         data = json.loads(session.temp_cart_json or "{}")
         cart = data.get("cart", []) if isinstance(data, dict) else []
-        return format_cart(cart) + "\n\nReply 1 to checkout, 0 for menu."
-
+        return format_cart(cart) + "\n\nReply:\n1 - Keep shopping\n3 - Checkout\n0 - Main menu"
+    if body == "3":
+        return await begin_checkout(session)
     try:
         choice = int(body)
     except ValueError:
