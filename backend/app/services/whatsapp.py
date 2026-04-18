@@ -20,3 +20,6 @@ async def send_whatsapp_message(to: str, message: str) -> None:
             },
             auth=(settings.twilio_account_sid, settings.twilio_auth_token),
         )
+
+async def handle_incoming_message(from_number: str, body: str, db) -> str:
+    return '<?xml version="1.0" encoding="UTF-8"?><Response><Message>Bot coming soon.</Message></Response>'
